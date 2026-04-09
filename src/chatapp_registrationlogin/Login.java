@@ -10,13 +10,14 @@ import java.util.Scanner;
  *
  * @author Student
  */
-class Login {
+public class  Login {
     
     // Creating an account
     String UserName;
     String Password;
     String CellPhoneNumber;
-    Scanner input = new Scanner(System.in);
+    String FirstName;
+    String LastName;
         //Creating a non-void method to check UserName validation
     boolean checkUserName(String UserName){
         //LETI_
@@ -52,7 +53,7 @@ class Login {
     
 
            // creating a return method to check cellphone number
-           boolean checkCellPhoneNumber(String CellPhoneNumber){
+          boolean checkCellPhoneNumber(String CellPhoneNumber){
        /**/
         //+27838968976
         //must contain south african international code"+27"
@@ -73,6 +74,7 @@ class Login {
     
 
        }
+            
         
             
     }
@@ -80,7 +82,8 @@ class Login {
     
     // Creating a void method
     void registeruser(){
-                   Scanner input =new Scanner(System.in);
+    
+                       Scanner input =new Scanner(System.in);
 
         System.out.println("\n======REGISTER======");
         /**/
@@ -88,14 +91,14 @@ class Login {
         //nextDouble() is used to read a double from the Scanner object
         //nextLine is used  for string
         
-        System.out.println("Enter UserName");
+        System.out.println("Enter UserName:");
         UserName= input.nextLine();
         
                 
-        System.out.println("Enter Password");
+        System.out.println("Enter Password:");
         Password =input.nextLine();
         
-        System.out.println("Enter CellPhoneNumber");
+        System.out.println("Enter CellPhoneNumber:");
         CellPhoneNumber = input.nextLine();
 
         
@@ -106,17 +109,8 @@ class Login {
             CellPhoneNumber=input.nextLine();
         }
             // proceed if registration is succesful
-
-
-        
-        
-        
-        
-        
-    }
-    
-    void userlogin(){
-        if(storedUserName == null){
+            void userlogin(){
+        if(UserName == null){
             System.out.println("no User registerd yet");
             return;
         }
@@ -136,16 +130,26 @@ class Login {
             System.out.println("Enter CellPhone Number ");
             String CellPhoneNumber =input.nextLine();
              
-            if(UserName.eqauls(storedUserName)&& Password.equals(storedPassword)&& CellPhoneNumber.equals(storedCellPhoneNumber)){
+            if(UserName.equals(UserName)&& Password.equals(Password)&& CellPhoneNumber.equals(CellPhoneNumber)){
                 success = true;
             }else{
                 attempts--;
                 System.out.println("Login failed.attempts left:"+attempts);
             }
         
+             
         
     }
-
+    
+        
+    }
+            if(!success){
+                System.out.println("Account locked ");
+            }
+    }
+    //Main method
+    public static void main(String[]args){
+        
     }
         
     
